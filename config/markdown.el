@@ -20,6 +20,19 @@
 
 (use-package mermaid-mode)
 
+(use-package markdown-mermaid
+  :straight '(markdown-mermaid :type git :host github :repo "pasunboneleve/markdown-mermaid")
+  :bind (:map markdown-mode-map
+              ("C-c m" . markdown-mermaid-preview)))
+
+;; (use-package md-mermaid
+;;   :straight (:host github :repo "ahmetus/md-mermaid")
+;;   :commands (md-mermaid-render-current
+;;              md-mermaid-preview-last-svg
+;;              md-mermaid-transient)
+;;   :bind (:map markdown-mode-map
+;;               ("C-c m" . md-mermaid-transient)))
+
 ;; (use-package impatient-mode)
 
 ;; (use-package grip-mode

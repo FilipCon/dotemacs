@@ -26,6 +26,9 @@
 ;; sass
 (use-package sass-mode)
 
+;; ts
+(use-package typescript-mode)
+
 ;; ;; view log files
 ;; (use-package logview)
 
