@@ -1,3 +1,5 @@
+;;; -*- lexical-binding: t -*-
+
 (defun fill-to-end ()
   "Fill with `-' until fill column."
   (interactive)
@@ -20,7 +22,7 @@ there's a region, all lines that region covers will be duplicated."
         (exchange-point-and-mark))
     (setq end (line-end-position))
     (let ((region (buffer-substring-no-properties beg end)))
-      (dotimes (i arg)
+      (dotimes (_ arg)
         (goto-char end)
         (newline)
         (insert region)

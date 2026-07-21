@@ -22,9 +22,9 @@
 
 ;; clojure mode
 (use-package clojure-mode
-  :mode (("\\.edn$" . clojure-mode)
-         ("\\.repl$" . clojure-mode)
-         ("\\.bb$" . clojure-mode))
+  :mode (("\\.edn\\'" . clojure-mode)
+         ("\\.repl\\'" . clojure-mode)
+         ("\\.bb\\'" . clojure-mode))
   :config
   (setq clojure-align-reader-conditionals nil
         clojure-align-forms-automatically nil) ; align s-expressions

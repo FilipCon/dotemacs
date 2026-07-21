@@ -40,5 +40,5 @@
      (directory-files
       (concat (expand-file-name user-emacs-directory) "config")
       t
-      "^.[^#].+el$"))
+      "\\`[^.#][^#]*\\.el\\'"))
   (load-file file))

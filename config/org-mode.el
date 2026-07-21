@@ -18,7 +18,7 @@
         org-log-into-drawer t
         org-special-ctrl-a/e t
         org-startup-folded 'showall
-        org-todo-keywords '("TODO" "DONE")
+        org-todo-keywords '((sequence "TODO" "|" "DONE"))
         org-src-fontify-natively t
         org-src-tab-acts-natively t
         org-edit-src-content-indentation 0
@@ -49,34 +49,34 @@
                              (67 :foreground "gold")
                              (68 :foreground "lime green"))))
 
-;; timesheets
-(use-package org-ql)
-(use-package org-clock-export
-  :straight (:host github :repo "legalnonsense/org-clock-export")
-  :config
-  (setq org-clock-export-files '("~/Nextcloud/Notes/bsq/timesheets/timesheet.org")
-        org-clock-export-export-file-name "~/Nextcloud/Notes/bsq/timesheets/timesheet.csv"
-        org-clock-export-data-format
-        '("Name" "Konstantinos Filip"
-          "Email" "konstantinos.fil@pixelated-noise.com"
-          "Client" (or (org-entry-get (point) "CLIENT") "Vittle")
-          "Project" (or (org-entry-get (point) "PROJECT") "FY21 - Backend Development")
-          "Task" (or (org-entry-get (point) "TASK") "")
-          "Description" (org-entry-get (point) "ITEM")
-          "Billable" (or (org-entry-get (point) "BILLABLE") "")
-          "Start Date" (concat start-day "/" start-month "/" start-year)
-          "Start Time" (concat start-hour ":" start-minute ":00")
-          "End Date" (concat end-day "/" end-month "/" end-year)
-          "End Time" (concat end-hour ":" end-minute ":00")
-          "Duration" (concat total-hours ":" total-minutes ":00")
-          "Tags" (or (org-entry-get (point) "TAGS") "")
-          "Amount" (or (org-entry-get (point) "AMOUNT") "")
-          "Month" (concat start-month))))
+;; ;; timesheets
+;; (use-package org-ql)
+;; (use-package org-clock-export
+;;   :straight (:host github :repo "legalnonsense/org-clock-export")
+;;   :config
+;;   (setq org-clock-export-files '("~/Nextcloud/Notes/bsq/timesheets/timesheet.org")
+;;         org-clock-export-export-file-name "~/Nextcloud/Notes/bsq/timesheets/timesheet.csv"
+;;         org-clock-export-data-format
+;;         '("Name" "Konstantinos Filip"
+;;           "Email" "konstantinos.fil@pixelated-noise.com"
+;;           "Client" (or (org-entry-get (point) "CLIENT") "Vittle")
+;;           "Project" (or (org-entry-get (point) "PROJECT") "FY21 - Backend Development")
+;;           "Task" (or (org-entry-get (point) "TASK") "")
+;;           "Description" (org-entry-get (point) "ITEM")
+;;           "Billable" (or (org-entry-get (point) "BILLABLE") "")
+;;           "Start Date" (concat start-day "/" start-month "/" start-year)
+;;           "Start Time" (concat start-hour ":" start-minute ":00")
+;;           "End Date" (concat end-day "/" end-month "/" end-year)
+;;           "End Time" (concat end-hour ":" end-minute ":00")
+;;           "Duration" (concat total-hours ":" total-minutes ":00")
+;;           "Tags" (or (org-entry-get (point) "TAGS") "")
+;;           "Amount" (or (org-entry-get (point) "AMOUNT") "")
+;;           "Month" (concat start-month))))
 
-(use-package org-jira
-  :custom
-  (jiralib-url "https://bare-square.atlassian.net")
-  (org-jira-working-dir "~/.org-jira")
-  ;;override request backend (curl) to fix [error] request--curl-sync: semaphore never called
-  (request-backend 'url-retrieve)
-  :bind ("C-c j s" . org-jira-get-summary))
+;; (use-package org-jira
+;;   :custom
+;;   (jiralib-url "https://bare-square.atlassian.net")
+;;   (org-jira-working-dir "~/.org-jira")
+;;   ;;override request backend (curl) to fix [error] request--curl-sync: semaphore never called
+;;   (request-backend 'url-retrieve)
+;;   :bind ("C-c j s" . org-jira-get-summary))

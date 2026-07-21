@@ -1,5 +1,4 @@
 (use-package slime
-  :hook ((lisp-mode . slime-mode))
   :bind (:map slime-mode-map
               ("C-c M-j" . slime)
               ("C-c C-e" . slime-eval-last-expression)

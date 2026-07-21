@@ -52,7 +52,6 @@
 (global-visual-line-mode nil)           ; disable visual line editting
 (global-auto-revert-mode t)             ; auto refresh buffers
 (global-eldoc-mode t)                   ; echo area doc
-(global-hi-lock-mode t)                 ; highlight symbols
 (electric-pair-mode t)                  ; matching delimiters
 (fringe-mode 0)                         ; disable fringes
 
