@@ -64,18 +64,3 @@
   :bind (:map python-mode-map
               ("C-c C-n" . numpydoc-generate)))
 
-;; Debugger
-(use-package dap-mode
-  :config
-  (dap-auto-configure-mode))
-
-;;; Dependency: pyright
-(use-package lsp-pyright
-  :config
-  :custom
-  ;; (lsp-pyright-disable-language-service nil)
-  (lsp-pyright-disable-organize-imports nil)
-  (lsp-pyright-auto-import-completions t)
-  (lsp-pyright-use-library-code-for-types nil)
-  (lsp-pyright-diagnostic-mode "openFilesOnly")
-  (lsp-pyright-venv-path (expand-file-name "~/.cache/pypoetry/virtualenvs")))
