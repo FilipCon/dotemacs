@@ -1,7 +1,6 @@
 (use-package org
   :straight (:type built-in)
-  :hook ((org-mode . org-indent-mode)
-         (org-mode . rainbow-delimiters-mode-disable))
+  :hook ((org-mode . org-indent-mode))
   :bind (("C-c C-x C-k" . org-clock-remove-overlays)
          ("C-c o c" . org-capture)
          ("C-c o a" . org-agenda))

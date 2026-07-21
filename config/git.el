@@ -1,3 +1,6 @@
+;;; -*- lexical-binding: t -*-
+;;; Code:
+
 (use-package magit
   :config
   (setq magit-diff-refine-hunk 'all
@@ -22,10 +25,6 @@
 
 ;; diffs in margin
 (use-package git-gutter
-  :custom-face
-  (git-gutter:modified ((t (:background "deep sky blue"))))
-  (git-gutter:added ((t (:background "yellow green"))))
-  (git-gutter:deleted ((t (:background "orange red"))))
   :config
   (global-git-gutter-mode t)
   (setq git-gutter:disabled-modes '(fundamental-mode image-mode pdf-view-mode)
@@ -48,3 +47,7 @@
 ;; git history
 (use-package git-timemachine
   :straight (:host github :repo "emacsmirror/git-timemachine" :branch "master"))
+
+(provide 'git)
+
+;;; git.el ends here
