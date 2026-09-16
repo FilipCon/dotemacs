@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package slime
   :bind (:map slime-mode-map
               ("C-c M-j" . slime)

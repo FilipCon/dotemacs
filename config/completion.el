@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;; auto completion
 (use-package corfu
   :straight (corfu :files (:defaults "extensions/*")

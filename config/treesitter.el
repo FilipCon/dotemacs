@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package treesit
   :straight (:type built-in)
   :mode (("\\.tsx\\'" . tsx-ts-mode)

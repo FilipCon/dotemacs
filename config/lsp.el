@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;; lsp
 (use-package eglot
   :straight (:type built-in)

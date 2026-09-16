@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 (use-package org
   :straight (:type built-in)
   :hook ((org-mode . org-indent-mode))

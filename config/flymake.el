@@ -1,3 +1,5 @@
+;; -*- lexical-binding: t; -*-
+
 ;; Linters
 (use-package flymake
   :straight (:type built-in)

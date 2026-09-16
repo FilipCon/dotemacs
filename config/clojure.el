@@ -22,7 +22,7 @@
 
 ;; clojure mode
 (use-package clojure-mode
-  :mode (("\\.edn\\'" . clojure-mode)
+  :mode (("\\.edn\\'" . edn-mode)
          ("\\.repl\\'" . clojure-mode)
          ("\\.bb\\'" . clojure-mode))
   :config

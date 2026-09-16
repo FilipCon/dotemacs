@@ -5,7 +5,8 @@
   :config
   (setq magit-diff-refine-hunk 'all
         magit-diff-expansion-threshold 10
-        magit-show-long-lines-warning nil)
+        magit-show-long-lines-warning nil
+        magit-diff-visit-prefer-worktree t)
   :bind (("C-c g d" . magit-diff)
          ("C-c g b" . magit-blame-addition)))
 
