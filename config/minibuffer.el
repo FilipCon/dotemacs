@@ -37,7 +37,6 @@
                  (+vertico-transform-functions . +vertico-highlight-directory)))
   (add-to-list 'vertico-multiform-commands
                '(execute-extended-command
-                 reverse
                  (+vertico-transform-functions . +vertico-highlight-enabled-mode))))
 
 ;; completion style

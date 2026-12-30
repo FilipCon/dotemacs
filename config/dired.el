@@ -28,3 +28,6 @@
 
 ;; (use-package dired-rsync
 ;;   :bind ("C-c C-r" . dired-rsync))
+
+(with-eval-after-load 'desktop
+  (add-to-list 'desktop-modes-not-to-save 'dired-mode))

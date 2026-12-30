@@ -34,6 +34,8 @@
 ;; tramp + eshell
 (require 'esh-module)
 (add-to-list 'eshell-modules-list 'eshell-tramp)
+(with-eval-after-load 'tramp
+  (add-to-list 'tramp-remote-process-environment "QUOTING_STYLE=literal"))
 
 ;; core modes
 (menu-bar-mode -1)                      ; menu-bar is gone
