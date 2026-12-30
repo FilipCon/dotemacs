@@ -5,29 +5,40 @@
   :init
   (vertico-mode)
   :config
-  (defun +completion-category-highlight-files (cand)
-    (let ((len (length cand)))
-      (when (and (> len 0)
-                 (eq (aref cand (1- len)) ?/))
-        (add-face-text-property 0 len 'dired-directory 'append cand)))
-    cand)
+  ;; Loads the extension and makes the multiform settings take effect
+  (vertico-multiform-mode 1)
 
-  (defvar +completion-category-hl-func-overrides
-    `((file . ,#'+completion-category-highlight-files))
-    "Alist mapping category to highlight functions.")
+  (defvar +vertico-transform-functions nil)
 
-  (advice-add #'vertico--arrange-candidates :around
-              (defun vertico-format-candidates+ (func)
-                (let ((hl-func (or (alist-get (vertico--metadata-get 'category)
-                                              +completion-category-hl-func-overrides)
-                                   #'identity)))
-                  (cl-letf* (((symbol-function 'actual-vertico-format-candidate)
-                              (symbol-function #'vertico--format-candidate))
-                             ((symbol-function #'vertico--format-candidate)
-                              (lambda (cand &rest args)
-                                (apply #'actual-vertico-format-candidate
-                                       (funcall hl-func cand) args))))
-                    (funcall func))))))
+  (cl-defmethod vertico--format-candidate :around
+    (cand prefix suffix index start &context ((not +vertico-transform-functions) null))
+    (dolist (fun (ensure-list +vertico-transform-functions))
+      (setq cand (funcall fun cand)))
+    (cl-call-next-method cand prefix suffix index start))
+
+  (defun +vertico-highlight-directory (file)
+    "If FILE ends with a slash, highlight it as a directory."
+    (if (string-suffix-p "/" file)
+        (propertize file 'face 'marginalia-file-priv-dir) ; or face 'dired-directory
+      file))
+
+  (defun +vertico-highlight-enabled-mode (cmd)
+    "Highlight CMD if it is the major mode or an enabled minor mode."
+    (let ((sym (intern cmd)))
+      (if (or (eq sym major-mode)
+              (and (memq sym minor-mode-list)
+                   (boundp sym)
+                   (symbol-value sym)))
+          (propertize cmd 'face 'font-lock-constant-face)
+        cmd)))
+
+  (add-to-list 'vertico-multiform-categories
+               '(file
+                 (+vertico-transform-functions . +vertico-highlight-directory)))
+  (add-to-list 'vertico-multiform-commands
+               '(execute-extended-command
+                 reverse
+                 (+vertico-transform-functions . +vertico-highlight-enabled-mode))))
 
 ;; completion style
 (use-package orderless
@@ -50,3 +61,12 @@
 ;; mini-buffer actions
 (use-package embark
   :bind ("C-," . embark-act))
+
+;; Emacs minibuffer configurations.
+(use-package emacs
+  :custom
+  (context-menu-mode t)
+  (enable-recursive-minibuffers t)
+  (read-extended-command-predicate #'command-completion-default-include-p)
+  (minibuffer-prompt-properties
+   '(read-only t cursor-intangible t face minibuffer-prompt)))
