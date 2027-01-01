@@ -29,6 +29,10 @@
 ;; (use-package dired-rsync
 ;;   :bind ("C-c C-r" . dired-rsync))
 
+(use-package async
+  :config
+  (dired-async-mode t))
+
 (use-package dired-du
   :config
   (setq dired-du-size-format t))
